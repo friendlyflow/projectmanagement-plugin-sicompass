@@ -101,6 +101,11 @@ pub fn net_send(req: &Request) -> Result<Response, String> {
     use std::sync::OnceLock;
     static AGENT: OnceLock<ureq::Agent> = OnceLock::new();
     let agent = AGENT.get_or_init(|| {
+        // ureq has no crypto provider of its own (see Cargo.toml): install ring
+        // as the process default. Only the first call installs it. ring is
+        // deprecated for lacking post-quantum key exchange, a cost taken knowingly.
+        #[allow(deprecated)]
+        let _ = rustls::crypto::ring::default_provider().install_default();
         ureq::Agent::config_builder()
             .http_status_as_error(false)
             .timeout_global(Some(HTTP_TIMEOUT))
