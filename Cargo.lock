@@ -577,7 +577,7 @@ dependencies = [
 
 [[package]]
 name = "projectmanagement-plugin"
-version = "0.4.6"
+version = "0.4.7"
 dependencies = [
  "rustls",
  "serde",
@@ -806,9 +806,9 @@ checksum = "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba"
 
 [[package]]
 name = "sicompass-sdk"
-version = "0.9.19"
+version = "0.9.20"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "757225e424ca7983c7a36bfce767715a37e65e248284fe65f2151de382d2d4e8"
+checksum = "022771bc31bbd97f884f279093910d3c47bbd6760c328f5bc49192a38547bb95"
 dependencies = [
  "async-trait",
  "libc",

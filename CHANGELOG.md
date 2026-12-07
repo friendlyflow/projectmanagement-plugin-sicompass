@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.4.7
 
-Needs the next sicompass-sdk (`InputState::indent` and `unindent`).
+Needs sicompass 0.2.13 and sicompass-sdk 0.9.20 (`InputState::indent` and `unindent`). The release tool comes from sicompass-plugin-sdk v0.9.20.
 
 - A card being edited takes Tab for four spaces and Shift+Tab to take them off, and Backspace in the spaces that start a line takes four at once, like every other field.
 
