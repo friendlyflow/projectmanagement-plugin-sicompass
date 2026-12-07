@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+Needs the next sicompass-sdk (`InputState::indent` and `unindent`).
+
+- A card being edited takes Tab for four spaces and Shift+Tab to take them off, and Backspace in the spaces that start a line takes four at once, like every other field.
+
 ## 0.4.6
 
 - A card being edited takes Ctrl+Left and Ctrl+Right to move by word, Ctrl+Backspace and Ctrl+Delete to delete a word, and Ctrl+Home and Ctrl+End for the start and end of the text, like every other field.

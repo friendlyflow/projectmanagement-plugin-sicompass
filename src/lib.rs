@@ -2128,6 +2128,18 @@ impl ProjectManagementProvider {
                 self.delete_forward();
                 true
             }
+            // Tab is four spaces, or the selected lines indented, and Shift+Tab
+            // takes an indent off, as in every field of the app.
+            K::Tab if key.shift => {
+                self.edit_with(|f, _| {
+                    f.unindent();
+                });
+                true
+            }
+            K::Tab => {
+                self.edit_with(|f, _| f.indent());
+                true
+            }
             K::Left => {
                 self.edit_with(|f, _| f.left());
                 true
@@ -3173,6 +3185,23 @@ mod tests {
         p.dashboard_key(ctrl(Keysym::Delete));
         p.dashboard_key(key(Keysym::Enter));
         assert_eq!(cards(&p, 1), vec!["new board"]);
+    }
+
+    #[test]
+    fn tab_indents_a_card_and_shift_tab_or_backspace_takes_it_back() {
+        let mut p = seeded();
+        p.enter_dashboard();
+        p.focus = Focus { col: 1, row: 0 };
+        // "kanban ui", caret at the start.
+        p.dashboard_key(key(Keysym::Ch('i')));
+        p.dashboard_key(key(Keysym::Tab));
+        p.dashboard_key(key(Keysym::Tab));
+        assert_eq!(p.edit.as_ref().unwrap().text, "        kanban ui");
+        p.dashboard_key(shift(Keysym::Tab));
+        p.dashboard_key(key(Keysym::Tab));
+        p.dashboard_key(key(Keysym::Backspace));
+        assert_eq!(p.edit.as_ref().unwrap().text, "    kanban ui");
+        assert_eq!(p.edit.as_ref().unwrap().caret, 4);
     }
 
     #[test]
