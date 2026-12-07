@@ -406,8 +406,8 @@ pub fn render(board: &Board, view: &View<'_>, cols: u16, rows: u16) -> Dashboard
     // real column.
     let lay = layout(board.visible_len(), view.focus.col, cols);
 
-    for index in lay.first..(lay.first + lay.visible).min(board.visible_len()) {
-        let col = &board.columns[index];
+    let end = (lay.first + lay.visible).min(board.visible_len());
+    for (index, col) in board.columns.iter().enumerate().take(end).skip(lay.first) {
         let x = lay.x_of(index);
         let width = lay.width_of(index);
         let is_focus_col = index == view.focus.col;
