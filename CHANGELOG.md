@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.8
+
+- On Windows the plugin needs no Visual C++ Redistributable any more: the C runtime is built into it.
+- Dependencies updated.
+
 ## 0.4.7
 
 Needs sicompass 0.2.13 and sicompass-sdk 0.9.20 (`InputState::indent` and `unindent`). The release tool comes from sicompass-plugin-sdk v0.9.20.
