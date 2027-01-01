@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- The first row of every list is its meta now (it was called header). It is hidden until you press `m`, and `m` hides it again, also from inside it.
+- Each list's file on disk is `.meta` now. A `.header` or `.listmeta` from before is not read, so rename those files before you update, or choose the archive column again.
+
 ## 0.4.8
 
 - On Windows the plugin needs no Visual C++ Redistributable any more: the C runtime is built into it.

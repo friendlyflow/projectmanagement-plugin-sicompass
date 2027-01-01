@@ -807,8 +807,7 @@ checksum = "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba"
 [[package]]
 name = "sicompass-sdk"
 version = "0.9.21"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9efa9227a553b07e533279021151fcbe362e1c71c1a041fdae2ffefeac3a7515"
+source = "git+https://github.com/friendlyflow/sicompass-plugin-sdk?rev=6c47e4a01dd6ee25121af2f8aac65f24ee203235#6c47e4a01dd6ee25121af2f8aac65f24ee203235"
 dependencies = [
  "async-trait",
  "libc",
@@ -824,8 +823,8 @@ dependencies = [
 
 [[package]]
 name = "sicompass-sync"
-version = "0.4.0"
-source = "git+https://github.com/friendlyflow/sicompass-plugin-sdk?tag=v0.9.4#f839ad0fe318723172c545a6392906f870e84143"
+version = "0.5.0"
+source = "git+https://github.com/friendlyflow/sicompass-plugin-sdk?rev=6c47e4a01dd6ee25121af2f8aac65f24ee203235#6c47e4a01dd6ee25121af2f8aac65f24ee203235"
 dependencies = [
  "serde",
  "serde_json",
