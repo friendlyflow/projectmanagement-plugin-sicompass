@@ -34,7 +34,8 @@ management. With it on, a row above the columns says where your subscription
 stands, and your board stays the same on every computer you turn it on for. A
 few seconds after you stop editing, and once a minute otherwise, Sicompass
 sends your changes to the Sicompass Cloud server and brings in the changes you
-made elsewhere.
+made elsewhere. It does so from the moment you open project management, not while
+it is only in the list of programs.
 
 The hashes are how Sicompass and the server know which columns and cards are
 out of date, and the meta also says whether a list changed since the last
@@ -45,7 +46,8 @@ Cloud sync is part of Sicompass Cloud, which you buy and redeem in the Store,
 under tiers. Without it your board works exactly the same, and is only not
 synced. After a subscription ends, sync keeps running for 14 more days.
 
-On a new computer, turn cloud sync on, and your board arrives. Sync with the
+On a new computer, turn cloud sync on and open project management, and your
+board arrives. Sync with the
 cloud now, in the command palette, does it at once.
 
 ## Install
